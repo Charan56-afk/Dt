@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DT Fellowship Assignment — AI Business Analyst: Process Management</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1814;
+    --paper: #f5f0e8;
+    --accent: #c8410a;
+    --muted: #6b6560;
+    --rule: #d4cec4;
+    --highlight: #fff3cd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  .cover {
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.2rem;
+    background: white;
+    border: 1px solid var(--rule);
+  }
+
+  .meta-item .key {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta-item .val {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2rem 0 0.6rem;
+  }
+
+  h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  p { margin-bottom: 1rem; font-size: 0.95rem; }
+
+  .situation-block {
+    border-left: 4px solid var(--accent);
+    padding: 1.2rem 1.5rem;
+    background: white;
+    margin: 1.5rem 0;
+  }
+
+  .situation-block .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .situation-block .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .diagnosis-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.8rem 0;
+  }
+
+  .diag-box {
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .diag-box.stated {
+    background: #f0ede8;
+    border-left: 2px solid var(--rule);
+  }
+
+  .diag-box.real {
+    background: #fff8f0;
+    border-left: 2px solid var(--accent);
+  }
+
+  .diag-box .box-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .evidence {
+    background: var(--highlight);
+    border: 1px solid #e8d98a;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+  }
+
+  .evidence .box-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-list {
+    list-style: none;
+    margin: 0.8rem 0;
+  }
+
+  .step-list li {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.7rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    min-width: 1.5rem;
+    padding-top: 0.15rem;
+  }
+
+  .tool-spec {
+    background: #f8f6f2;
+    border: 1px solid var(--rule);
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+  }
+
+  .tool-spec table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .tool-spec table td {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  .tool-spec table td:first-child {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-right: 1rem;
+  }
+
+  .part-c-block {
+    border: 2px solid var(--ink);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .scale-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .scale-col {
+    font-size: 0.88rem;
+  }
+
+  .scale-col .scale-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .scale-col ul {
+    padding-left: 1.2rem;
+    font-size: 0.87rem;
+  }
+
+  .scale-col ul li { margin-bottom: 0.4rem; }
+
+  .part-d-box {
+    border: 2px dashed var(--ink);
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+    background: white;
+  }
+
+  .part-d-box .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .part-d-box p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+  .footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .reflection-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .reflection-box h3 {
+    color: #e8c87a;
+    margin-top: 0;
+  }
+
+  .reflection-box p { font-size: 0.88rem; margin-bottom: 0.6rem; }
+
+  @media print {
+    body { padding: 1rem; }
+    h2 { page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="label">DT Fellowship — Recruitment Assignment</div>
+  <h1>AI Business Analyst<br>Process Management</h1>
+  <div class="subtitle">PharmaTech Ingredients Pvt. Ltd. — Diagnostic & Intervention Design</div>
+  <div class="meta-grid">
+    <div class="meta-item">
+      <div class="key">Assignment</div>
+      <div class="val">aibusinessanalyst-processmanagement</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Submitted</div>
+      <div class="val">30 May 2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Parts Completed</div>
+      <div class="val">A · B · C · D (diagram)</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART A -->
+<h2>Part A — Diagnosis</h2>
+<p style="color: var(--muted); font-size:0.88rem; font-style:italic;">What's actually going on underneath each stated problem?</p>
+
+<!-- Situation A -->
+<div class="situation-block">
+  <div class="tag">Situation A</div>
+  <div class="title">The Alert Nobody Responds To</div>
+
+  <div class="diagnosis-row">
+    <div class="diag-box stated">
+      <div class="box-label">Stated Problem</div>
+      The daily alert goes out. The CEO sees red items. Nobody acts. Anil &amp; Karthik say: "We send the report, we don't know why they don't act on it."
+    </div>
+    <div class="diag-box real">
+      <div class="box-label">Real Problem</div>
+      The alert is a <strong>broadcasting system with no action pathway</strong>. Seeing a problem and having clear authority to fix it are different things. The email gives the CEO information — it gives nobody a job.
+    </div>
+  </div>
+
+  <div class="evidence">
+    <div class="box-label">Evidence from the scenario</div>
+    The tracker shows department names ("Warehouse", "Quality") not individual names. The CEO himself said: "If I see 'Dinesh, 3 tasks, 1 red,' now Dinesh comes prepared." The alert has no individual accountability column. There is no escalation protocol — what happens when something stays red for 3 days? Nobody knows. The same items stay red for days not because people are lazy, but because <em>the system created no obligation on any named person to do anything by a specific time.</em>
+  </div>
+
+  <h4>Why Anil & Karthik missed it</h4>
+  <p style="font-size:0.88rem;">They built the notification layer but not the response layer. Their mental model was: "CEO sees problem → CEO escalates." But the CEO wants the system to surface problems <em>before</em> he has to ask. The alert tells him what happened yesterday. It doesn't tell him who owns today's fix or by when.</p>
+</div>
+
+<!-- Situation B -->
+<div class="situation-block">
+  <div class="tag">Situation B</div>
+  <div class="title">The Blank Field</div>
+
+  <div class="diagnosis-row">
+    <div class="diag-box stated">
+      <div class="box-label">Stated Problem</div>
+      70% of root cause fields are blank or generic. Anil &amp; Karthik say people aren't disciplined enough to fill them in.
+    </div>
+    <div class="diag-box real">
+      <div class="box-label">Real Problem</div>
+      The root cause field is a <strong>psychological trap</strong>. Honest answers create public blame in a meeting culture where blame is punished, not analysed. Supervisors aren't undisciplined — they're <em>rational actors avoiding a system designed against them.</em>
+    </div>
+  </div>
+
+  <div class="evidence">
+    <div class="box-label">Evidence from the scenario</div>
+    Supervisor 1: "If I write what actually went wrong, they will ask me 50 questions in the review meeting. It becomes a blame game. So I leave it blank." Supervisor 2: "Last time I wrote the real root cause, the maintenance head got called out in front of everyone. After that, nobody writes root cause honestly." This is not a discipline failure. It is a <strong>trust failure</strong>. The system uses root cause data for cross-examination, not for learning. People filled in the blank correctly — they filled in what they could safely admit.
+  </div>
+
+  <h4>Why Anil & Karthik missed it</h4>
+  <p style="font-size:0.88rem;">They only talked to management (Anil, Karthik) not to the people filling the forms. The supervisors told the senior advisor the truth in a separate, private conversation. The data Anil &amp; Karthik see (blank fields) looks like laziness from the top. It looks like self-preservation from the floor. They never walked the floor and asked "why don't you fill this in?"</p>
+</div>
+
+<!-- Situation C -->
+<div class="situation-block">
+  <div class="tag">Situation C</div>
+  <div class="title">The Meeting That Eats the Day</div>
+
+  <div class="diagnosis-row">
+    <div class="diag-box stated">
+      <div class="box-label">Stated Problem</div>
+      Daily status meeting runs 60–90 minutes instead of 30. Anil &amp; Karthik say: "Technical issues come up that we have to discuss."
+    </div>
+    <div class="diag-box real">
+      <div class="box-label">Real Problem</div>
+      This is <strong>not a meeting problem — it's a planning problem that the meeting has absorbed.</strong> There is no daily micro-plan for each HOD. When there's no plan, everything becomes unplanned. The meeting becomes the only place where priorities get set, so it can never end on time.
+    </div>
+  </div>
+
+  <div class="evidence">
+    <div class="box-label">Evidence from the scenario</div>
+    The senior advisor found: no daily micro-plan exists. When asked, Anil pulled up a weekly macro-plan. The advisor's observation: "If there's no plan for today, everything is unplanned." Out-of-spec lab results, machine failures — these get discussed in the status meeting because there is <em>no pre-existing triage channel</em> for them. The meeting expanded to fill the planning vacuum. Additionally, 12 people × 10 minutes = 120 minutes. The meeting was compressed from 1 hour to 30 minutes but nobody removed agenda items. Structure shrank, content didn't.
+  </div>
+
+  <h4>Why Anil & Karthik missed it</h4>
+  <p style="font-size:0.88rem;">They see the meeting as the unit. The real unit is the day. They built meeting discipline (MOMs, action items) but didn't install the planning discipline that would make the meeting unnecessary as a coordination device. The meeting is long not because people talk too much — it's long because that meeting is doing the work that daily planning should have done.</p>
+</div>
+
+
+<!-- PART B -->
+<h2>Part B — Intervention Design</h2>
+<p style="color: var(--muted); font-size:0.88rem; font-style:italic;">Human-first. No tools until the behavior is ready for the tool.</p>
+
+<!-- B — Situation A -->
+<h3>Situation A — Making the Alert Actionable</h3>
+
+<h4>First conversation</h4>
+<ul class="step-list">
+  <li><span class="step-num">→</span> Talk to the COO (Mr. B), not the CEO. The COO receives the daily report and connects with managers daily. I say: "When you see a red item in the morning email, what do you do next?" I listen for whether there's a defined escalation path. There isn't. Then: "What if the email named one person responsible for each red item and gave a 24-hour resolution window — would that work?" I want his buy-in before touching the system.</li>
+</ul>
+
+<h4>First 2 weeks — human and process changes only</h4>
+<ul class="step-list">
+  <li><span class="step-num">1.</span> In the daily status meeting, add one rule: every red item must have a named owner and a resolution date before it leaves the meeting. Not a department. A person. "Dinesh — by Thursday." Anil or Karthik notes this during the meeting.</li>
+  <li><span class="step-num">2.</span> If the same item appears red two days in a row, Karthik walks to that HOD's desk (not an email, a conversation) and asks: "What's blocking you?" This changes the signal from passive broadcast to active follow-through.</li>
+  <li><span class="step-num">3.</span> Introduce a simple verbal escalation rule: if an item is red for 3 days, it automatically becomes a CEO agenda item at the next meeting. Everyone knows this before day 1.</li>
+</ul>
+
+<h4>The tool that reinforces the change</h4>
+<div class="tool-spec">
+  <div class="box-label" style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">Modified Daily Alert — What It Should Show</div>
+  <table>
+    <tr><td>Technology</td><td>Existing Excel tracker + Power Automate (already in use — zero new tools)</td></tr>
+    <tr><td>Change to tracker</td><td>Add two columns: <strong>Owner Name</strong> (individual, not department) and <strong>Resolution By</strong> (date)</td></tr>
+    <tr><td>Email change</td><td>Show individual names. Add "Days Open" counter. Highlight anything open 3+ days in red with bold text</td></tr>
+    <tr><td>New trigger</td><td>Power Automate sends a separate WhatsApp or email directly to the named owner when their item turns red — not just to CEO/COO</td></tr>
+    <tr><td>What the owner sees</td><td>"Your task [X] is overdue. Reply with: (1) Done (2) Blocked — reason (3) Need more time — new date"</td></tr>
+  </table>
+</div>
+
+<!-- B — Situation B -->
+<h3>Situation B — Fixing the Root Cause Field</h3>
+
+<h4>First conversation</h4>
+<ul class="step-list">
+  <li><span class="step-num">→</span> Talk to one supervisor privately — not in a group, not with Anil or Karthik present. I say: "I noticed most root cause fields are blank. I'm not here to fix blame — I want to understand what it feels like to fill that form. Walk me through what you'd write for last Monday's deviation." I listen without writing anything down initially. This conversation earns me the real data.</li>
+</ul>
+
+<h4>First 2 weeks — human and process changes only</h4>
+<ul class="step-list">
+  <li><span class="step-num">1.</span> Meet with Mr. R (CEO) and Mr. B (COO) and propose one rule change: root cause information shared in the deviation review is <em>systemic, not personal</em>. The question we ask is "what in the system allowed this to happen?" not "who is responsible?" This is a verbal commitment, publicly stated in the next management meeting.</li>
+  <li><span class="step-num">2.</span> Run a short session with 3–4 supervisors where we practise filling in root cause together — with me present as a safe witness. I categorize their answers into system types (equipment, scheduling, vendor, training) to show them the pattern, not the blame.</li>
+  <li><span class="step-num">3.</span> Temporarily make the root cause field a multiple-choice dropdown (not free text). Choices: Equipment failure / Vendor delay / Process gap / Human error / Unknown — investigate. This reduces the psychological risk of a written, attributable sentence.</li>
+</ul>
+
+<h4>The tool that reinforces the change</h4>
+<div class="tool-spec">
+  <div class="box-label" style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">Redesigned Deviation Entry Form</div>
+  <table>
+    <tr><td>Technology</td><td>Google Form embedded in existing workflow, or Excel with data validation dropdown</td></tr>
+    <tr><td>Root cause field</td><td>Dropdown with 6 system categories (no free text required initially). Optional "Details" box below</td></tr>
+    <tr><td>Confidentiality signal</td><td>Form shows a line: "Root cause data is used for system improvement. Individual names are not shared in deviation reviews."</td></tr>
+    <tr><td>Review meeting change</td><td>Weekly deviation review: show category trends (3 equipment failures this week vs 1 last week), not individual incidents. Blame is impossible when you're discussing a trend.</td></tr>
+    <tr><td>Incentive</td><td>HODs whose departments have the highest root cause completion rate get acknowledged publicly each month — not for having zero deviations, for having complete data.</td></tr>
+  </table>
+</div>
+
+<!-- B — Situation C -->
+<h3>Situation C — Fixing the Meeting by Fixing the Day</h3>
+
+<h4>First conversation</h4>
+<ul class="step-list">
+  <li><span class="step-num">→</span> Talk to one HOD — pick the one who seems most frustrated by the meeting length. Ask: "What do you do in the first 30 minutes after the daily meeting?" Almost certainly: they react to what came up in the meeting. Then: "If you had written down your plan for today before the meeting, would the meeting have been different?" This opens the conversation about daily micro-planning without telling them they're doing it wrong.</li>
+</ul>
+
+<h4>First 2 weeks — human and process changes only</h4>
+<ul class="step-list">
+  <li><span class="step-num">1.</span> Introduce a 5-minute pre-meeting ritual: each HOD fills in a 3-line daily plan before entering the meeting. Not elaborate — just: "Today's focus / Today's risk / What I need from other departments." This takes 5 minutes the first few times and becomes a 2-minute habit.</li>
+  <li><span class="step-num">2.</span> Restructure the meeting itself: first 10 minutes = red items only (pre-read from email, no discovery in the room). Next 10 minutes = cross-department dependencies. Technical issues go to a separate 15-minute standing meeting between relevant HODs only, after the main meeting. The main meeting drops to 20–25 minutes within one week.</li>
+  <li><span class="step-num">3.</span> Establish a "surprise rule": anything that wasn't in yesterday's plan or today's alert email cannot be introduced in the daily meeting. It goes onto a separate list for the end-of-day review. This creates the discipline for planning — people start writing things down because they know unplanned items won't get meeting time.</li>
+</ul>
+
+<h4>The tool that reinforces the change</h4>
+<div class="tool-spec">
+  <div class="box-label" style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">Daily Micro-Plan Form (Per HOD)</div>
+  <table>
+    <tr><td>Technology</td><td>WhatsApp group per department OR simple Google Form — fills in under 2 minutes</td></tr>
+    <tr><td>Fields</td><td>(1) Today's top priority task + expected completion time (2) Any known risk or blocker today (3) Cross-department dependency (yes/no — if yes, who)</td></tr>
+    <tr><td>Aggregation</td><td>Anil/Karthik auto-collects responses by 8:45am. Meeting starts at 9am with this pre-read already visible on screen</td></tr>
+    <tr><td>Meeting format</td><td>Only departments with cross-dependencies or risks speak. Others are "green by default" — no update needed unless something changed</td></tr>
+    <tr><td>Technical issue triage</td><td>OOS results, equipment failures go to a separate 15-min "technical triage" meeting — relevant HODs only, not all 12</td></tr>
+  </table>
+</div>
+
+
+<!-- PART C -->
+<h2>Part C — Scale Thinking</h2>
+<p style="color: var(--muted); font-size:0.88rem; font-style:italic;">The company moves from 2 active CDMO projects to 8+. What breaks, and how do you design for it now?</p>
+
+<div class="part-c-block">
+
+  <h3>What breaks at 8x CDMO projects</h3>
+
+  <div class="scale-row">
+    <div class="scale-col">
+      <div class="scale-label">What works at 2 projects</div>
+      <ul>
+        <li>Anil & Karthik personally follow up on red items</li>
+        <li>Daily meeting covers all departments in 30 min</li>
+        <li>CEO can read 12 rows in the alert email and form a view</li>
+        <li>Root cause by category is manageable manually</li>
+        <li>2 analysts can cover the floor personally</li>
+      </ul>
+    </div>
+    <div class="scale-col">
+      <div class="scale-label">What breaks at 8+ projects</div>
+      <ul>
+        <li>Manual follow-up collapses — there are now 50+ red items</li>
+        <li>Meeting is ungovernable — 12 HODs + 8 project managers can't fit 30 min</li>
+        <li>CEO gets a 40-row email — unreadable, no signal</li>
+        <li>Root cause patterns invisible without aggregation</li>
+        <li>2 analysts cannot be everywhere — they become the bottleneck</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>What to design for now (before the growth happens)</h3>
+
+  <h4>1. Separate project-level from operations-level visibility</h4>
+  <p style="font-size:0.88rem;">The alert email currently mixes routine operational status (PM schedules, PO approvals) with CDMO project health. At 8 projects these are completely different audiences. Design two dashboards now: <strong>Operations Dashboard</strong> (COO, HODs — daily operational RAG) and <strong>CDMO Project Dashboard</strong> (CEO, project leads — milestone, batch, regulatory status). They pull from the same data but filter differently.</p>
+
+  <h4>2. Replace personal follow-up with structured escalation tiers</h4>
+  <p style="font-size:0.88rem;">Currently the system for red items is: analyst notices → analyst walks to HOD → item gets resolved. This is a person-dependent system. At 8 projects with 3–4 more analysts, you need a rule-based escalation: Day 1 red = owner notified automatically. Day 3 red = HOD supervisor automatically alerted. Day 5 red = auto-escalated to COO agenda. No analyst intervention required. The system escalates, the analyst diagnoses.</p>
+
+  <h4>3. Build the root cause taxonomy now</h4>
+  <p style="font-size:0.88rem;">At 2 projects, you can mentally track deviation patterns. At 8, you need the data to tell you: "This is the 4th equipment-category deviation in Unit 2 this month." That's only possible if root cause categories are consistent from day one. The dropdown you introduce for Situation B becomes a searchable dataset. Start now — retrofit later is much harder in a GMP-regulated environment.</p>
+
+  <h4>4. Make the daily micro-plan a system, not a person</h4>
+  <p style="font-size:0.88rem;">At 2 projects, Anil can collect WhatsApp messages and compile them. At 8 projects, this breaks. The daily plan submission needs to be a form that auto-aggregates, auto-flags missing submissions, and auto-alerts the COO if more than 3 HODs haven't submitted by 8:30am. This is a Power Automate workflow that takes 2 hours to build. Build it at 2 projects, not at 8.</p>
+
+  <h4>5. The HOD culture problem amplifies at scale</h4>
+  <p style="font-size:0.88rem;">The 12 experienced HODs who resist new tools today will become 12 HODs plus 8 new project leads in 18 months. The culture intervention (psychological safety around root cause, meeting discipline, personal accountability without blame) must be embedded and self-reinforcing before new people arrive. New joiners adopt the existing culture. If the culture is still "leave the field blank," 8 CDMO projects means 8× the invisible risk.</p>
+
+</div>
+
+
+<!-- PART D placeholder -->
+<h2>Part D — Hand-Drawn Diagram</h2>
+
+<div class="part-d-box">
+  <div class="icon">✏️</div>
+  <p><strong>The hand-drawn systems diagram is submitted separately as a photograph.</strong></p>
+  <p style="margin-top:0.5rem;">The diagram maps all three situations in one frame: the psychological layer (fear → blank field → invisible risk), the structural layer (no daily plan → meeting absorbs planning → unplanned work), and the accountability layer (department names → no owner → no action). Arrows show how each feeds the others, and where each intervention breaks the loop.</p>
+  <p style="margin-top:0.5rem; font-style:italic;">Per assignment instructions: submitted via Internshala chat alongside this document.</p>
+</div>
+
+
+<!-- Structural Reflection -->
+<div class="reflection-box">
+  <h3>Structural Reflection — What the AI Could and Couldn't Do</h3>
+  <p>Using AI (this analysis was developed with Claude as a thinking partner) on a structured scenario versus an open prompt produced noticeably different output. When I fed the scenario as structured text — three named situations, with evidence, stakeholder quotes, context — the AI could reason about second-order causes and distinguish between stated and real problems. When I asked "what's wrong at a pharma company?" without structure, the output was generic: "communication issues," "training gaps," "change management."</p>
+  <p>The structure did two things: it forced me to separate evidence from interpretation (the diagnosis framework), and it forced the AI to reason within a specific system rather than retrieve generic knowledge. The quality gap between structured and unstructured input was significant. This is, I think, exactly the point of the assignment.</p>
+</div>
+
+<div class="footer">
+  <span>DT Fellowship — Assignment: aibusinessanalyst-processmanagement</span>
+  <span>30 May 2026</span>
+</div>
+
+</body>
+</html>
